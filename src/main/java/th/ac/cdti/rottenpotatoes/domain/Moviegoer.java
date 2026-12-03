@@ -1,18 +1,18 @@
 package th.ac.cdti.rottenpotatoes.domain;
 
 /**
- * A person who uses Rotten Potatoes to find and review movies.
+ * A Rotten Potatoes user with a validated name and email address.
  *
- * @param name the name, not blank
- * @param email the email address, which must contain {@code @}
+ * @param name the user's non-blank display name
+ * @param email the user's email address containing {@code @}
  */
 public record Moviegoer(String name, String email) {
 
   /**
-   * Creates a moviegoer and checks the name and email.
+   * Validates that the moviegoer's name is non-blank and email includes {@code @}.
    *
-   * @throws IllegalArgumentException if {@code name} is null or blank, or {@code email} is null
-   *     or has no {@code @}
+   * @throws IllegalArgumentException if {@code name} is null or blank, or if {@code email}
+   *     is null or lacks {@code @}
    */
   public Moviegoer {
     if (name == null || name.isBlank()) {

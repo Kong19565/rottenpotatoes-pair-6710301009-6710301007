@@ -1,7 +1,7 @@
 package th.ac.cdti.rottenpotatoes.domain;
 
 /**
- * The MPAA ratings a movie can have, each with the label shown to users.
+ * MPAA film rating categories paired with their display labels.
  */
 public enum Rating {
   G("G"), PG("PG"), PG13("PG-13"), R("R"), NC17("NC-17");
@@ -17,11 +17,11 @@ public enum Rating {
   }
 
   /**
-   * Returns the rating with the given label.
+   * Looks up the rating constant matching the exact display label.
    *
-   * @param label the label, such as {@code "PG-13"}
-   * @return the rating whose label equals {@code label}
-   * @throws IllegalArgumentException if no rating has that label
+   * @param label the exact rating label, for example {@code "PG-13"}
+   * @return the matching {@code Rating} constant
+   * @throws IllegalArgumentException if no constant matches {@code label}
    */
   public static Rating fromLabel(String label) {
     for (Rating r : values()) {

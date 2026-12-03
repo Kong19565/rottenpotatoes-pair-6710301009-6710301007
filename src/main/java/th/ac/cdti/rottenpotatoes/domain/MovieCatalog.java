@@ -5,25 +5,25 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * A fixed list of movies that can be filtered, sorted and searched.
+ * An immutable collection of movies supporting filtering, sorting, and title lookup.
  */
 public final class MovieCatalog {
   private final List<Movie> movies;
 
   /**
-   * Creates a catalog from a copy of the given movies.
+   * Builds a catalog holding a defensive copy of the provided movies.
    *
-   * @param movies the movies in the catalog
+   * @param movies the source list of movies to include
    */
   public MovieCatalog(List<Movie> movies) {
     this.movies = List.copyOf(movies);
   }
 
   /**
-   * Returns the movies with the given rating, sorted by title.
+   * Finds all movies matching the given rating, ordered by title ignoring case.
    *
-   * @param rating the rating to keep
-   * @return the matching movies, sorted by title ignoring case
+   * @param rating the MPAA rating to filter by
+   * @return an unmodifiable list of matching movies, ordered by title ignoring case
    */
   public List<Movie> byRating(Rating rating) {
     return movies.stream()
@@ -36,10 +36,10 @@ public final class MovieCatalog {
   }
 
   /**
-   * Returns the newest movies first.
+   * Retrieves the most recently released movies up to the given limit.
    *
-   * @param limit the most movies to return
-   * @return at most {@code limit} movies, newest release date first
+   * @param limit the maximum number of movies to include
+   * @return up to {@code limit} movies ordered from newest to oldest release date
    */
   public List<Movie> newestFirst(int limit) {
     return movies.stream()
@@ -48,10 +48,10 @@ public final class MovieCatalog {
   }
 
   /**
-   * Finds a movie by its title, ignoring case.
+   * Searches for a movie whose title matches the query ignoring case.
    *
-   * @param title the title to look for
-   * @return the first movie with that title, or an empty Optional if there is none
+   * @param title the movie title to search for
+   * @return an {@code Optional} containing the first match, or empty if none is found
    */
   public Optional<Movie> findByTitle(String title) {
     return movies.stream()
