@@ -67,9 +67,31 @@ class MovieCatalogTest {
   }
 
   @Test
-  void findByRatingWithNullReturnsAllMovies() {
-    List<Movie> result = catalog.findByRating(null);
+  void findByRatingKeepsCatalogueOrder() {
+    assertThat(catalog.findByRating(Rating.PG13))
+        .extracting(Movie::title)
+        .containsExactly("The Help", "Chocolat");
+  }
 
-    assertThat(result).hasSize(5);
+  @Test
+  void findByRatingResultIsUnmodifiable() {
+    List<Movie> result = catalog.findByRating(Rating.G);
+    Movie extra = new Movie("Toy Story", Rating.G, "", LocalDate.of(1995, 11, 22));
+    assertThatThrownBy(() -> result.add(extra))
+        .isInstanceOf(UnsupportedOperationException.class);
+  }
+
+  @Test
+  void findByRatingReturnsEmptyListWhenNoMovieMatches() {
+    assertThat(catalog.findByRating(Rating.NC17))
+        .isNotNull()
+        .isEmpty();
+  }
+
+  @Test
+  void findByRatingRejectsNullRating() {
+    assertThatThrownBy(() -> catalog.findByRating(null))
+        .isInstanceOf(NullPointerException.class)
+        .hasMessageContaining("rating");
   }
 }
