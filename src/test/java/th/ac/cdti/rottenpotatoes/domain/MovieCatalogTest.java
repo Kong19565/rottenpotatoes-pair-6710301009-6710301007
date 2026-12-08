@@ -55,4 +55,43 @@ class MovieCatalogTest {
         .isInstanceOf(IllegalArgumentException.class)
         .hasMessage("duplicate title: inception");
   }
+
+  @Test
+  void findByRatingReturnsMoviesWithThatRating() {
+    List<Movie> result = catalog.findByRating(Rating.R);
+
+    assertThat(result).hasSize(2);
+    assertThat(result)
+        .extracting(Movie::title)
+        .containsExactly("The Terminator", "When Harry Met Sally");
+  }
+
+  @Test
+  void findByRatingKeepsCatalogueOrder() {
+    assertThat(catalog.findByRating(Rating.PG13))
+        .extracting(Movie::title)
+        .containsExactly("The Help", "Chocolat");
+  }
+
+  @Test
+  void findByRatingResultIsUnmodifiable() {
+    List<Movie> result = catalog.findByRating(Rating.G);
+    Movie extra = new Movie("Toy Story", Rating.G, "", LocalDate.of(1995, 11, 22));
+    assertThatThrownBy(() -> result.add(extra))
+        .isInstanceOf(UnsupportedOperationException.class);
+  }
+
+  @Test
+  void findByRatingReturnsEmptyListWhenNoMovieMatches() {
+    assertThat(catalog.findByRating(Rating.NC17))
+        .isNotNull()
+        .isEmpty();
+  }
+
+  @Test
+  void findByRatingRejectsNullRating() {
+    assertThatThrownBy(() -> catalog.findByRating(null))
+        .isInstanceOf(NullPointerException.class)
+        .hasMessageContaining("rating");
+  }
 }

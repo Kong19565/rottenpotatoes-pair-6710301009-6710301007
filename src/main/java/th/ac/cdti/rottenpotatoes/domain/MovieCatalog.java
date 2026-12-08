@@ -2,6 +2,7 @@ package th.ac.cdti.rottenpotatoes.domain;
 
 import java.util.Comparator;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.TreeSet;
@@ -94,7 +95,10 @@ public final class MovieCatalog {
    * @throws NullPointerException if {@code rating} is {@code null}
    */
   public List<Movie> findByRating(Rating rating) {
-    throw new UnsupportedOperationException("A1: not implemented yet, see the Javadoc contract");
+    Objects.requireNonNull(rating, "rating");
+    return movies.stream()
+        .filter(movie -> movie.rating() == rating)
+        .toList();
   }
 
   /**
