@@ -54,4 +54,10 @@ class MovieTest {
         .isInstanceOf(IllegalArgumentException.class)
         .hasMessageContaining("rating");
   }
+
+  @Test
+  void nullDescriptionBecomesEmpty() {
+    Movie movie = new Movie("Aladdin", Rating.G, null, LocalDate.of(1992, 11, 25));
+    assertThat(movie.description()).isEmpty();
+  }
 }
